@@ -37,6 +37,7 @@ bindkey "^[[B" down-line-or-beginning-search # ↓
 # These initialize the completion system, providing the case-sensitive expansion
 if type brew &>/dev/null; then
   FPATH="${HOMEBREW_PREFIX:-$(brew --prefix)}/share/zsh-completions:$FPATH"
+  fpath=($HOME/.docker/completions $fpath)
 
   autoload -Uz compinit
   if [[ ! -f ~/.zcompdump || -n ~/.zcompdump(#qN.mh+24) ]]; then
